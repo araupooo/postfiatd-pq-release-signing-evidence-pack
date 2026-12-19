@@ -1,0 +1,113 @@
+{
+  "cases": [
+    {
+      "actual": {
+        "ML-DSA-44": 2420,
+        "ML-DSA-65": 3309,
+        "ML-DSA-87": 4627
+      },
+      "case": "mldsa_sizing",
+      "expected": {
+        "ML-DSA-44": 2420,
+        "ML-DSA-65": 3309,
+        "ML-DSA-87": 4627
+      },
+      "pass": true
+    },
+    {
+      "actual": {
+        "SLH-DSA-128s": 7856,
+        "SLH-DSA-256f": 49856
+      },
+      "case": "slhdsa_sizing",
+      "expected": {
+        "SLH-DSA-128s": 7856,
+        "SLH-DSA-256f": 49856
+      },
+      "pass": true
+    },
+    {
+      "actual": {
+        "Ed25519+ML-DSA-65": 3373,
+        "Ed25519+SLH-DSA-128s": 7920
+      },
+      "case": "hybrid_signature_size",
+      "expected": {
+        "Ed25519+ML-DSA-65": 3373,
+        "Ed25519+SLH-DSA-128s": 7920
+      },
+      "pass": true
+    },
+    {
+      "actual": [
+        "accepted",
+        "rejected",
+        "rejected"
+      ],
+      "case": "hybrid_verification_policy",
+      "expected": [
+        "accepted",
+        "rejected",
+        "rejected"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "accepted",
+        "rejected-rollback",
+        "rejected-rollback"
+      ],
+      "case": "rollback_attempt_rejection",
+      "expected": [
+        "accepted",
+        "rejected-rollback",
+        "rejected-rollback"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "accepted",
+        "rejected-unknown-algorithm"
+      ],
+      "case": "unknown_signature_algorithm",
+      "expected": [
+        "accepted",
+        "rejected-unknown-algorithm"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "admitted",
+        "rejected-oversized"
+      ],
+      "case": "oversized_signature_blob",
+      "expected": [
+        "admitted",
+        "rejected-oversized"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "rejected-revoked",
+        "accepted"
+      ],
+      "case": "compromised_key_revocation",
+      "expected": [
+        "rejected-revoked",
+        "accepted"
+      ],
+      "pass": true
+    },
+    {
+      "actual": 2.4,
+      "case": "sig_size_ratio_slh128s_vs_mldsa65",
+      "expected": 2.4,
+      "pass": true
+    }
+  ],
+  "overall_pass": true
+}
